@@ -11,6 +11,7 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', ['launch/demo.launch.py']),
+        ('share/' + package_name + '/web', ['web/index.html']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

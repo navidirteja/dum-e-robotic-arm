@@ -2,6 +2,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
+from launch.actions import ExecuteProcess
 from launch.substitutions import Command
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -12,6 +13,7 @@ def generate_launch_description():
     model = os.path.join(pkg_share, "urdf", "my_arm.urdf")
     rviz_config = os.path.join(pkg_share, "rviz", "display.rviz")
     robot_description = ParameterValue(Command(["xacro ", model]), value_type=str)
+    web_dir = os.path.join(get_package_share_directory("dum_e_teleop"), "web")
 
     return LaunchDescription([
         Node(
@@ -38,5 +40,9 @@ def generate_launch_description():
         Node(
             package="rosapi",
             executable="rosapi_node",
+        ),
+        ExecuteProcess(
+            cmd=["python3", "-m", "http.server", "8000", "--directory", web_dir],
+            output="screen",
         ),
     ])
