@@ -17,7 +17,7 @@ setup(
     zip_safe=True,
     maintainer='navidirteja',
     maintainer_email='311856937+navidirteja@users.noreply.github.com',
-    description='TODO: Package description',
+    description='Phone control for the Dum-E arm: a hold-to-jog web page, a jog node and a demo launch file.',
     license='TODO: License declaration',
     extras_require={
         'test': [

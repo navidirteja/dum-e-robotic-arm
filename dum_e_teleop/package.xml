@@ -3,7 +3,7 @@
 <package format="3">
   <name>dum_e_teleop</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Phone control for the Dum-E arm: a hold-to-jog web page, a jog node and a demo launch file.</description>
   <maintainer email="311856937+navidirteja@users.noreply.github.com">navidirteja</maintainer>
   <license>TODO: License declaration</license>
 
