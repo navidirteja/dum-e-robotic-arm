@@ -41,10 +41,9 @@ class JogNode(Node):
         self.last_jog_time = self.get_clock().now().nanoseconds / 1e9
         for name, speed in zip(msg.joint_names, msg.velocities):
             if name in self.speeds:
-                self.speeds[name] = speed 
+                self.speeds[name] = speed
             else:
                 self.get_logger().warn(f"unknown joint: {name}")
-        self.get_logger().info(f"speeds: {self.speeds}")
 
     def on_tick(self):
         now = self.get_clock().now().nanoseconds / 1e9

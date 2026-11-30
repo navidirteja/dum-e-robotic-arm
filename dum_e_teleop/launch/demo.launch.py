@@ -19,7 +19,7 @@ def generate_launch_description():
         Node(
             package="dum_e_teleop",
             executable="jog_node",
-            output="screen",        
+            output="screen",
         ),
         Node(
             package="robot_state_publisher",
