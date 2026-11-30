@@ -93,7 +93,7 @@ source install/setup.bash
 ros2 launch my_arm_description display.launch.py
 ```
 
-Move the sliders in the *Joint State Publisher* window to drive each joint in RViz2. For phone control instead, see [Phone demo](#phone-demo). DON'T RUN BOTH DEMOS AT ONCE: both publish `/joint_states`, so they would fight over the arm.
+Move the sliders in the *Joint State Publisher* window to drive each joint in RViz2. For phone control instead, see [Phone demo](#phone-demo). **Don't run both demos at once:** both publish `/joint_states`, so they would fight over the arm.
 
 Verify the kinematics independently of ROS:
 
@@ -143,3 +143,11 @@ Tip: some shared networks (such as campus Wi-Fi) block devices from reaching eac
 | [Engineering log](docs/engineering-log.md) | What happened, in order, including mistakes |
 | [Design decisions](docs/design-decisions.md) | *Why* things are the way they are |
 | [Kinematics](docs/kinematics.md) | The math behind the arm's motion |
+
+## Credits
+
+**About.** Dum-E is being designed and built by [Navid Irteja Labib](https://github.com/navidirteja) during an internship at [BOT Engineers](https://www.botengineersbd.com/) in Bangladesh. The project was assigned by the founder and CEO of BOT Engineers.
+
+**Authorship.** Software, documentation and design in this repository: Navid Irteja Labib.
+
+**Acknowledgements.** Components, workspace at BOT Cafe and mentorship provided by BOT Engineers.
