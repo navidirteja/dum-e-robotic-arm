@@ -88,12 +88,12 @@ git clone https://github.com/navidirteja/dum-e-robotic-arm.git
 # install dependencies declared in package.xml, then build
 cd ~/ros2_ws
 rosdep install --from-paths src --ignore-src -y
-colcon build --packages-select my_arm_description
+colcon build
 source install/setup.bash
 ros2 launch my_arm_description display.launch.py
 ```
 
-Move the sliders in the *Joint State Publisher* window to drive each joint in RViz2.
+Move the sliders in the *Joint State Publisher* window to drive each joint in RViz2. For phone control instead, see [Phone demo](#phone-demo). DON'T RUN BOTH DEMOS AT ONCE: both publish `/joint_states`, so they would fight over the arm.
 
 Verify the kinematics independently of ROS:
 
@@ -106,6 +106,8 @@ python3 scripts/table_reach.py
 ## Phone demo
 
 Jog each joint of the simulated arm from a phone browser. One command starts everything: the jog node, robot_state_publisher, RViz, rosbridge and the web server for the page.
+
+<img src="docs/images/phone_jog_page.jpeg" alt ="The jog page on a phone: one − / + card per joint and a green ONLINE status badge" width="300">
 
 ```bash
 cd ~/ros2_ws
