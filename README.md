@@ -89,6 +89,25 @@ python3 scripts/urdf_fk_check.py my_arm_description/urdf/my_arm.urdf
 python3 scripts/table_reach.py
 ```
 
+## Phone demo
+
+Jog each joint of the simulated arm from a phone browser. One command starts everything: the jog node, robot_state_publisher, RViz, rosbridge and the web server for the page.
+
+```bash
+cd ~/ros2_ws
+colcon build --packages-select my_arm_description dum_e_teleop
+source install/setup.bash
+ros2 launch dum_e_teleop demo.launch.py
+```
+
+Then, with the phone and the computer on the same Wi-Fi network:
+
+1. Find the computer's IP address with `hostname -I`.
+2. On the phone, open `http;//<IP>:8000`, using the address from step 1 (for example 'http://192.0.2.10:8000').
+3. Hold **−** or **+** on a joint card to move that joint. Release to stop.
+
+Tip: some shared networks (such as campus Wi-Fi) block devices from reaching each other. A phone hotspot works. 
+
 ## Roadmap
 
 - [x] **Phase 1 — Digital model.** 4-DOF URDF, ROS 2 description package, RViz2 visualization
