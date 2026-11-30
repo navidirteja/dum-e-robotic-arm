@@ -16,10 +16,18 @@ I wanted to understand robot arms from the coordinate frames up, not by copying 
 
 ```mermaid
 flowchart LR
-    phone["📱 ROS-Mobile<br/>(Android)"] -- "ROS 2 topics<br/>over Wi-Fi" --> laptop
+    phone["📱 Phone browser<br/>(jog page)"] -- "loads the page<br/>(HTTP :8000)" --> web 
+    phone -- "jog commands<br/>(WebSocket :9090)" --> rosbridge
     subgraph laptop["💻 Laptop: ROS 2"]
+        web["http.server<br/>(serves the page)"]
+        rosbridge["rosbridge<br/>(WebSocket ↔ ROS 2)"]
+        jog["jog_node<br/>(speeds → joint angles)"]
         rsp["robot_state_publisher<br/>(URDF → TF)"]
+        rviz["RViz<br/>(simulated arm)"]
         moveit["MoveIt 2<br/>(planning + IK)<br/><i>planned</i>"]
+        rosbridge -- "/joint_jog" --> jog
+        jog -- "/joint_states" --> rsp
+        rsp -- "/tf" --> rviz
     end
     laptop -- "joint commands<br/><i>bridge: planned</i>" --> esp["ESP32<br/>firmware<br/><i>planned</i>"]
     esp --> servos["Servo motors"]
