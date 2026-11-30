@@ -1,8 +1,8 @@
 # Dum-E: A DOF-Scalable, 3D-Printed Robotic Arm
 
-A from-scratch robotic arm built on **ROS 2**, driven by an **ESP32** with hobby servos and NEMA stepper motors, and controlled from an Android phone through **ROS-Mobile**. The design goal is *scalability*: adding a degree of freedom should mean adding one joint definition, not rewriting the stack.
+A from-scratch robotic arm built on **ROS 2**, driven by an **ESP32** with hobby servos and NEMA stepper motors, and controlled from a phone's browser through a small web page that talks to ROS 2 via **rosbridge**. (The original plan was the ROS-Mobile app, but it only supports ROS 1.) The design goal is *scalability*: adding a degree of freedom should mean adding one joint definition, not rewriting the stack.
 
-> **Status:** 🚧 Work in progress. Robot description complete and audited; motion planning and hardware integration are next. See the [roadmap](#roadmap) and the [engineering log](docs/engineering-log.md).
+> **Status:** 🚧 Work in progress. Robot description complete and audited, and the phone can already jog the simulated arm in RViz (see [Phone demo](#phone-demo)). Motion planning and hardware integration are next. See the [roadmap](#roadmap) and the [engineering log](docs/engineering-log.md).
 
 ![Dum-E in RViz2, reaching down to the table](docs/images/rviz_pick_pose.png)
 
@@ -103,7 +103,7 @@ ros2 launch dum_e_teleop demo.launch.py
 Then, with the phone and the computer on the same Wi-Fi network:
 
 1. Find the computer's IP address with `hostname -I`.
-2. On the phone, open `http;//<IP>:8000`, using the address from step 1 (for example 'http://192.0.2.10:8000').
+2. On the phone, open `http://<IP>:8000`, using the address from step 1 (for example `http://192.0.2.10:8000`).
 3. Hold **−** or **+** on a joint card to move that joint. Release to stop.
 
 Tip: some shared networks (such as campus Wi-Fi) block devices from reaching each other. A phone hotspot works. 
