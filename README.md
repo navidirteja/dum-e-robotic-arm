@@ -58,6 +58,12 @@ Tool frame (`tool0`) at zero pose: **(0, 0, 0.96) m** above the mounting surface
 │   ├── rviz/display.rviz
 │   ├── CMakeLists.txt
 │   └── package.xml
+├── dum_e_teleop/              ROS 2 package: phone control (Python)
+│   ├── dum_e_teleop/jog_node.py  Turns jog speeds into joint angles; stops if commands stop
+│   ├── web/index.html         Phone jog page: one − / + card per joint
+│   ├── launch/demo.launch.py  Starts the whole phone demo with one command
+│   ├── setup.py
+│   └── package.xml
 ├── scripts/
 │   ├── urdf_fk_check.py       Independent FK and Jacobian check of the URDF
 │   └── table_reach.py         Table reachability sweep (closed-form IK)
@@ -124,7 +130,7 @@ Tip: some shared networks (such as campus Wi-Fi) block devices from reaching eac
 - [ ] **Phase 4 — Motion planning.** MoveIt 2 configuration, named poses, IK
 - [ ] **Phase 5 — Hardware interface.** ESP32 firmware, ROS 2 ↔ ESP32 bridge, homing
 - [ ] **Phase 6 — Mechanical build.** 3D-printed parts, assembly, calibration
-- [ ] **Phase 7 — Phone control.** ROS-Mobile teleoperation
+- [ ] **Phase 7 — Phone control.** Browser jog page via rosbridge: works in simulation (see [Phone demo](#phone-demo)); on the real arm after Phase 5
 - [ ] **Phase 8 — Demo.** Pick-and-place task, video
 - [ ] **Phase 9 — Linear rail (stretch goal).** Prismatic base axis on V-slot extrusion
 
